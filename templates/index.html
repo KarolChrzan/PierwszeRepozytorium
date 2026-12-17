@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopernik IT</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="/static/images/logo.png">
+</head>
+<body>
+
+    <nav>
+        <a class="brand" href="/">
+            <img src="/static/images/logo.png" alt="Logo">
+            <span>Kopernik IT</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Strona główna</a>
+            <a href="/pawel">Pan Paweł</a>
+            <a href="/krzysztof">Pan Krzysztof</a>
+            <a href="/karol">Pan Karol</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>{{ szkola.nazwa }}</h1>
+            <p>Poznaj informatyczny świat Kopernika.</p>
+            <a class="primary-button" href="#nauczyciele">
+                Poznaj nauczycieli
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section id="nauczyciele">
+            <h2>Nasi nauczyciele</h2>
+
+            <div class="teacher-grid">
+
+                <a class="teacher-card" href="/pawel">
+                    <img src="/static/images/pawel.png" alt="">
+                    <h3>Pan Paweł</h3>
+                    <p>Architekt Baz Danych</p>
+                </a>
+
+                <a class="teacher-card" href="/krzysztof">
+                    <img src="/static/images/krzysztof.png" alt="">
+                    <h3>Pan Krzysztof</h3>
+                    <p>Bóg Linuksa</p>
+                </a>
+
+                <a class="teacher-card" href="/karol">
+                    <img src="/static/images/karol.png" alt="">
+                    <h3>Pan Karol</h3>
+                    <p>Koordynator Informatycznego Chaosu</p>
+                </a>
+
+            </div>
+        </section>
+
+        <div class="content-grid">
+
+            <section class="panel">
+                <h2>O naszej szkole</h2>
+                <p>{{ szkola.opis }}</p>
+            </section>
+
+            <section class="chatbot panel">
+                <h2>Asystent AI</h2>
+
+                <div class="rozmowa">
+                    <p class="ai">Cześć! W czym mogę Ci pomóc?</p>
+
+                    {% for wiadomosc in historia %}
+
+                        {% if wiadomosc.role == "user" %}
+                            <p class="uzytkownik">
+                                <strong>Ty:</strong>
+                                {{ wiadomosc.content }}
+                            </p>
+                        {% else %}
+                            <p class="ai">
+                                <strong>AI:</strong>
+                                {{ wiadomosc.content }}
+                            </p>
+                        {% endif %}
+
+                    {% endfor %}
+                </div>
+
+                <form method="POST">
+                    <input type="text" name="pytanie"
+                           placeholder="Zapytaj o nauczycieli..." required>
+                    <button type="submit">Wyślij</button>
+                </form>
+
+                <form method="POST">
+                    <button class="secondary-button"
+                            name="akcja" value="wyczysc">
+                        Wyczyść rozmowę
+                    </button>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        Kopernik IT - projekt szkolny
+    </footer>
+
+</body>
+</html>
