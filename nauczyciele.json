@@ -1,8 +1,37 @@
 {
     "szkola": {
-        "nazwa": "Zespół Szkół im. Mikołaja Kopernika w Bełżycach",
-        "opis": "Zespół Szkół im. Mikołaja Kopernika w Bełżycach to placówka oświatowa znajdująca się w województwie lubelskim, oferująca kształcenie ogólne oraz zawodowe. W skład zespołu wchodzą liceum ogólnokształcące, technikum oraz szkoły branżowe. W oficjalnych dokumentach szkoły i planach lekcji znajdują się między innymi kierunki: technik informatyk, technik programista, technik pojazdów samochodowych, technik żywienia i usług gastronomicznych oraz technik usług fryzjerskich. Kształcenie informatyczne obejmuje zagadnienia związane z systemami operacyjnymi, programowaniem, sprzętem komputerowym oraz sieciami komputerowymi. Szkoła dysponuje pracowniami informatycznymi, w których odbywają się zajęcia zawodowe. Patronem placówki jest Mikołaj Kopernik, wybitny polski astronom. Oficjalna strona internetowa: https://zs-belzyce.edu.pl/. Źródła informacji: https://plan.zs-belzyce.edu.pl/lista.html oraz https://zs-belzyce.edu.pl/wp-content/uploads/2024/04/SZKOLNY-REGULAMIN-REKRUTACJI1.pdf. Informacje opracowano na podstawie dostępnych dokumentów rekrutacyjnych i planów lekcji, ponieważ nie udało się bezpośrednio odczytać strony głównej. Aktualną ofertę edukacyjną należy sprawdzić w szkole. UWAGA: Opisy nauczycieli, ich powiedzonka, anegdoty i supermoce stanowią przyjazną fikcję humorystyczną stworzoną na potrzeby projektu szkolnego. Chatbot nie powinien przedstawiać ich jako prawdziwych wydarzeń, wypowiedzi ani oficjalnych informacji o nauczycielach."
-    },
+    "nazwa": "Zespół Szkół im. Mikołaja Kopernika w Bełżycach",
+    "wstep": "Placówka oświatowa w województwie lubelskim, oferująca kształcenie ogólne i zawodowe. Patronem szkoły jest Mikołaj Kopernik, wybitny polski astronom.",
+    "sklad": [
+        "liceum ogólnokształcące",
+        "technikum",
+        "szkoły branżowe"
+    ],
+    "kierunki": [
+        "technik informatyk",
+        "technik programista",
+        "technik pojazdów samochodowych",
+        "technik żywienia i usług gastronomicznych",
+        "technik usług fryzjerskich"
+    ],
+    "informatyka": "Kształcenie informatyczne obejmuje systemy operacyjne, programowanie, sprzęt komputerowy i sieci komputerowe. Zajęcia zawodowe odbywają się w szkolnych pracowniach informatycznych.",
+    "linki": [
+        {
+            "nazwa": "Strona szkoły",
+            "url": "https://zs-belzyce.edu.pl/"
+        },
+        {
+            "nazwa": "Plan lekcji",
+            "url": "https://plan.zs-belzyce.edu.pl/lista.html"
+        },
+        {
+            "nazwa": "Regulamin rekrutacji",
+            "url": "https://zs-belzyce.edu.pl/wp-content/uploads/2024/04/SZKOLNY-REGULAMIN-REKRUTACJI1.pdf"
+        }
+    ],
+    "uwaga": "Informacje opracowano na podstawie dokumentów rekrutacyjnych i planów lekcji. Aktualną ofertę edukacyjną należy sprawdzić w szkole.",
+    "uwaga_fikcja": "Opisy nauczycieli, ich powiedzonka, anegdoty i supermoce stanowią przyjazną fikcję humorystyczną stworzoną na potrzeby projektu szkolnego. Chatbot nie powinien przedstawiać ich jako prawdziwych wydarzeń, wypowiedzi ani oficjalnych informacji o nauczycielach."
+},
     "nauczyciele": [
         {
             "imie": "Paweł",

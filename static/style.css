@@ -320,3 +320,34 @@ footer {
         justify-content: center;
     }
 }
+
+.panel h3 {
+    margin: 22px 0 8px;
+    color: #93c5fd;
+}
+
+.panel ul {
+    margin: 0 0 12px;
+    padding-left: 22px;
+    line-height: 1.7;
+}
+
+.panel li a {
+    color: #60a5fa;
+}
+
+.panel li a:hover {
+    color: #bfdbfe;
+}
+
+.panel small {
+    display: block;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+button:disabled,
+input:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}Kopernik IT{% endblock %}
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <link
+        rel="icon"
+        href="{{ url_for(
+            'static',
+            filename='images/logo.png'
+        ) }}"
+    >
+</head>
+
+<body>
+
+    <nav>
+        <a class="brand" href="{{ url_for('index') }}">
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='images/logo.png'
+                ) }}"
+                alt="Logo Kopernik IT"
+            >
+
+            <span>Kopernik IT</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('index') }}">
+                Strona główna
+            </a>
+
+            <a href="{{ url_for('pawel') }}">
+                Pan Paweł
+            </a>
+
+            <a href="{{ url_for('krzysztof') }}">
+                Pan Krzysztof
+            </a>
+
+            <a href="{{ url_for('karol') }}">
+                Pan Karol
+            </a>
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        Kopernik IT — projekt szkolny
+    </footer>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

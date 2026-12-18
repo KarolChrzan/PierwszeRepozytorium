@@ -1,87 +1,90 @@
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pan {{ nauczyciel.imie }} | Kopernik IT</title>
-    <link rel="stylesheet" href="/static/style.css">
-    <link rel="icon" href="/static/images/logo.png">
-</head>
-<body>
+{% extends "base.html" %}
 
-    <nav>
-        <a class="brand" href="/">
-            <img src="/static/images/logo.png" alt="Logo">
-            <span>Kopernik IT</span>
-        </a>
 
-        <div class="nav-links">
-            <a href="/">Strona główna</a>
-            <a href="/pawel">Pan Paweł</a>
-            <a href="/krzysztof">Pan Krzysztof</a>
-            <a href="/karol">Pan Karol</a>
+{% block title %}
+Pan {{ nauczyciel.imie }} | Kopernik IT
+{% endblock %}
+
+
+{% block content %}
+
+<main>
+
+    {% set nazwa_pliku =
+        nauczyciel.imie|lower|replace('ł', 'l') %}
+
+    <section class="profile-header panel">
+
+        <img
+            class="profile-avatar"
+            src="{{ url_for(
+                'static',
+                filename='images/' ~ nazwa_pliku ~ '.png'
+            ) }}"
+            alt="Symboliczny portret pana {{ nauczyciel.imie }}"
+        >
+
+        <div>
+            <h1>Pan {{ nauczyciel.imie }}</h1>
+
+            <p>
+                Profil zawiera elementy
+                fikcji humorystycznej.
+            </p>
+
+            {% for przedmiot in nauczyciel.przedmioty %}
+
+                <span class="subject">
+                    {{ przedmiot }}
+                </span>
+
+            {% endfor %}
         </div>
-    </nav>
 
-    <main>
+    </section>
 
-        {% set nazwa_pliku = nauczyciel.imie|lower|replace('ł', 'l') %}
 
-        <section class="profile-header panel">
+    <section class="panel">
+        <h2>O nauczycielu</h2>
+        <p>{{ nauczyciel.opis }}</p>
+    </section>
 
-            <img class="profile-avatar"
-                 src="/static/images/{{ nazwa_pliku }}.png"
-                 alt="Symboliczny portret nauczyciela">
 
-            <div>
-                <h1>Pan {{ nauczyciel.imie }}</h1>
+    <section class="panel superpower">
+        <h2>Supermoc</h2>
+        <p>{{ nauczyciel.supermoc }}</p>
+    </section>
 
-                <p>Profil zawiera elementy fikcji humorystycznej.</p>
 
-                {% for przedmiot in nauczyciel.przedmioty %}
-                    <span class="subject">{{ przedmiot }}</span>
-                {% endfor %}
-            </div>
-
-        </section>
+    <div class="content-grid">
 
         <section class="panel">
-            <h2>O nauczycielu</h2>
-            <p>{{ nauczyciel.opis }}</p>
+            <h2>Fikcyjne powiedzonka</h2>
+
+            {% for powiedzonko in nauczyciel.powiedzonka %}
+
+                <blockquote>
+                    {{ powiedzonko }}
+                </blockquote>
+
+            {% endfor %}
         </section>
 
-        <section class="panel superpower">
-            <h2>Supermoc</h2>
-            <p>{{ nauczyciel.supermoc }}</p>
-        </section>
 
-        <div class="content-grid">
+        <section class="panel">
+            <h2>Humorystyczne ciekawostki</h2>
 
-            <section class="panel">
-                <h2>Fikcyjne powiedzonka</h2>
+            <ul>
+                {% for ciekawostka in nauczyciel.ciekawostki %}
 
-                {% for powiedzonko in nauczyciel.powiedzonka %}
-                    <blockquote>{{ powiedzonko }}</blockquote>
+                    <li>{{ ciekawostka }}</li>
+
                 {% endfor %}
-            </section>
+            </ul>
+        </section>
 
-            <section class="panel">
-                <h2>Humorystyczne ciekawostki</h2>
+    </div>
 
-                <ul>
-                    {% for ciekawostka in nauczyciel.ciekawostki %}
-                        <li>{{ ciekawostka }}</li>
-                    {% endfor %}
-                </ul>
-            </section>
+</main>
 
-        </div>
-
-    </main>
-
-    <footer>
-        Kopernik IT — projekt szkolny
-    </footer>
-
-</body>
-</html>
+{% endblock %}

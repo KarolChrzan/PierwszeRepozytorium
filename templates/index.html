@@ -1,115 +1,224 @@
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kopernik IT</title>
-    <link rel="stylesheet" href="/static/style.css">
-    <link rel="icon" href="/static/images/logo.png">
-</head>
-<body>
+{% extends "base.html" %}
 
-    <nav>
-        <a class="brand" href="/">
-            <img src="/static/images/logo.png" alt="Logo">
-            <span>Kopernik IT</span>
+{% block title %}
+Kopernik IT
+{% endblock %}
+
+
+{% block content %}
+
+<header class="hero">
+    <div class="hero-content">
+        <h1>{{ szkola.nazwa }}</h1>
+
+        <p>
+            Poznaj informatyczny świat Kopernika.
+        </p>
+
+        <a class="primary-button" href="#nauczyciele">
+            Poznaj nauczycieli
         </a>
+    </div>
+</header>
 
-        <div class="nav-links">
-            <a href="/">Strona główna</a>
-            <a href="/pawel">Pan Paweł</a>
-            <a href="/krzysztof">Pan Krzysztof</a>
-            <a href="/karol">Pan Karol</a>
-        </div>
-    </nav>
 
-    <header class="hero">
-        <div class="hero-content">
-            <h1>{{ szkola.nazwa }}</h1>
-            <p>Poznaj informatyczny świat Kopernika.</p>
-            <a class="primary-button" href="#nauczyciele">
-                Poznaj nauczycieli
+<main>
+
+    <section id="nauczyciele">
+        <h2>Nasi nauczyciele</h2>
+
+        <div class="teacher-grid">
+
+            <a
+                class="teacher-card"
+                href="{{ url_for('pawel') }}"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/pawel.png'
+                    ) }}"
+                    alt="Symboliczny portret pana Pawła"
+                >
+
+                <h3>Pan Paweł</h3>
+                <p>Architekt Baz Danych</p>
             </a>
+
+
+            <a
+                class="teacher-card"
+                href="{{ url_for('krzysztof') }}"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/krzysztof.png'
+                    ) }}"
+                    alt="Symboliczny portret pana Krzysztofa"
+                >
+
+                <h3>Pan Krzysztof</h3>
+                <p>Bóg Linuksa</p>
+            </a>
+
+
+            <a
+                class="teacher-card"
+                href="{{ url_for('karol') }}"
+            >
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/karol.png'
+                    ) }}"
+                    alt="Symboliczny portret pana Karola"
+                >
+
+                <h3>Pan Karol</h3>
+
+                <p>
+                    Koordynator Informatycznego Chaosu
+                </p>
+            </a>
+
         </div>
-    </header>
+    </section>
 
-    <main>
-        <section id="nauczyciele">
-            <h2>Nasi nauczyciele</h2>
 
-            <div class="teacher-grid">
+    <div class="content-grid">
 
-                <a class="teacher-card" href="/pawel">
-                    <img src="/static/images/pawel.png" alt="">
-                    <h3>Pan Paweł</h3>
-                    <p>Architekt Baz Danych</p>
-                </a>
+        <section class="panel">
+            <h2>O naszej szkole</h2>
 
-                <a class="teacher-card" href="/krzysztof">
-                    <img src="/static/images/krzysztof.png" alt="">
-                    <h3>Pan Krzysztof</h3>
-                    <p>Bóg Linuksa</p>
-                </a>
+            <p>{{ szkola.wstep }}</p>
 
-                <a class="teacher-card" href="/karol">
-                    <img src="/static/images/karol.png" alt="">
-                    <h3>Pan Karol</h3>
-                    <p>Koordynator Informatycznego Chaosu</p>
-                </a>
+            <h3>W skład zespołu wchodzą</h3>
 
-            </div>
+            <ul>
+                {% for element in szkola.sklad %}
+                    <li>{{ element }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Kierunki</h3>
+
+            <ul>
+                {% for kierunek in szkola.kierunki %}
+                    <li>{{ kierunek }}</li>
+                {% endfor %}
+            </ul>
+
+            <p>{{ szkola.informatyka }}</p>
+
+            <h3>Przydatne linki</h3>
+
+            <ul>
+                {% for link in szkola.linki %}
+                    <li>
+                        <a
+                            href="{{ link.url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {{ link.nazwa }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <p>
+                <small>{{ szkola.uwaga }}</small>
+            </p>
+
+            <p>
+                <small>{{ szkola.uwaga_fikcja }}</small>
+            </p>
         </section>
 
-        <div class="content-grid">
 
-            <section class="panel">
-                <h2>O naszej szkole</h2>
-                <p>{{ szkola.opis }}</p>
-            </section>
+        <section
+            class="chatbot panel"
+            id="czat"
+            data-chat-url="{{ url_for('czat') }}"
+        >
+            <h2>Asystent AI</h2>
 
-            <section class="chatbot panel">
-                <h2>Asystent AI</h2>
+            <div class="rozmowa" id="rozmowa">
 
-                <div class="rozmowa">
-                    <p class="ai">Cześć! W czym mogę Ci pomóc?</p>
+                <p class="ai">
+                    Cześć! W czym mogę Ci pomóc?
+                </p>
 
-                    {% for wiadomosc in historia %}
+                {% for wiadomosc in historia %}
 
-                        {% if wiadomosc.role == "user" %}
-                            <p class="uzytkownik">
-                                <strong>Ty:</strong>
-                                {{ wiadomosc.content }}
-                            </p>
-                        {% else %}
-                            <p class="ai">
-                                <strong>AI:</strong>
-                                {{ wiadomosc.content }}
-                            </p>
-                        {% endif %}
+                    {% if wiadomosc.role == "user" %}
 
-                    {% endfor %}
-                </div>
+                        <p class="uzytkownik">
+                            <strong>Ty:</strong>
+                            {{ wiadomosc.content }}
+                        </p>
 
-                <form method="POST">
-                    <input type="text" name="pytanie"
-                           placeholder="Zapytaj o nauczycieli..." required>
-                    <button type="submit">Wyślij</button>
-                </form>
+                    {% else %}
 
-                <form method="POST">
-                    <button class="secondary-button"
-                            name="akcja" value="wyczysc">
-                        Wyczyść rozmowę
-                    </button>
-                </form>
-            </section>
+                        <p class="ai">
+                            <strong>AI:</strong>
+                            {{ wiadomosc.content }}
+                        </p>
 
-        </div>
-    </main>
+                    {% endif %}
 
-    <footer>
-        Kopernik IT - projekt szkolny
-    </footer>
+                {% endfor %}
 
-</body>
-</html>
+            </div>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('index') }}"
+                id="formularz"
+            >
+                <input
+                    type="text"
+                    name="pytanie"
+                    placeholder="Zapytaj o nauczycieli..."
+                    required
+                >
+
+                <button type="submit">
+                    Wyślij
+                </button>
+            </form>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('index') }}"
+                id="formularz-czysc"
+            >
+                <button
+                    class="secondary-button"
+                    name="akcja"
+                    value="wyczysc"
+                >
+                    Wyczyść rozmowę
+                </button>
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for(
+    'static',
+    filename='chat.js'
+) }}"></script>
+
+{% endblock %}
